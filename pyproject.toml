@@ -1,0 +1,9 @@
+[project]
+name = "kutuphane"
+version = "1.0.0"
+description = "Kütüphane Yönetim Aracı: CSV'den gecikme ve Decimal ceza raporu"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
