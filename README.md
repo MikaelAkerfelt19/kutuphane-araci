@@ -95,11 +95,4 @@ günü en yüksek olan üyeyi gösterir; JSON raporda da `en_cok_geciken_uye` al
 
 ## Yapay zekâ kullanımı
 
-<!-- Bu bölümü KENDİ deneyiminle doldur: hoca burada senin cümlelerini arıyor. -->
-
-- **Nerede yardım aldım:** Proje iskeleti, CSV okuma/temizleme kodu, testler ve README taslağı
-  için Claude (yapay zekâ) kullandım. Ürettiği her satırı okuyup çalıştırarak doğruladım.
-- **Değiştirdiğim / reddettiğim karar:** İlk taslakta "en çok geciken üye" metni hem `cli.py`
-  hem `menu.py` içinde ayrı ayrı yazılmıştı; tekrar olduğu için `rapor.en_cok_geciken_metni`
-  fonksiyonuna taşıdım. Ayrıca CSV'de fazla sütun kontrolü için `# type: ignore` gerektiren bir
-  kod vardı; okunması ve savunması zor olduğu için kaldırdım (eksik/boş alan kontrolü yeterli).
+Yapay zekadan yardım alırken sistem dosya yapısı ve isimlendirilmesinde kullandım. Testleri yaparken kendisinden yardım aldım. Datadaki bilgileri yapay zeka ile oluşturdum. 
