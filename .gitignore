@@ -7,6 +7,7 @@ venv/
 *.egg-info/
 
 # Üretilen raporlar
+raporlar/
 rapor*.json
 
 # Editör / işletim sistemi

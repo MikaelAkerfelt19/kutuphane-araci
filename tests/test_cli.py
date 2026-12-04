@@ -40,3 +40,42 @@ def test_menu_secim_dongusu() -> None:
     assert "Mehmet Demir" in metin
     assert "Geçersiz seçim" in metin
     assert ciktilar[-1] == "Güle güle!"
+
+
+@pytest.mark.parametrize(
+    ("komut", "beklenen"),
+    [
+        ("--uyeler", "Toplam üye: 5"),
+        ("--kitaplar", "Toplam kitap: 7"),
+        ("--oduncler", "Toplam ödünç: 7"),
+        ("--ozet", "bilinmeyen üye 'U99'"),
+    ],
+)
+def test_yeni_komutlar(komut: str, beklenen: str, capsys: pytest.CaptureFixture[str]) -> None:
+    """Listeleme ve özet komutları çalışır."""
+    assert main([komut, "--bugun", BUGUN]) == 0
+    assert beklenen in capsys.readouterr().out
+
+
+def test_json_uzerine_yazma_onayi(tmp_path: Path) -> None:
+    """Var olan dosyaya --uzerine-yaz olmadan yazılmaz."""
+    hedef = tmp_path / "rapor.json"
+    assert main(["--json", str(tmp_path / "rapor"), "--bugun", BUGUN]) == 0
+    assert hedef.exists()
+    assert main(["--json", str(hedef), "--bugun", BUGUN]) == 1
+    assert main(["--json", str(hedef), "--uzerine-yaz", "--bugun", BUGUN]) == 0
+
+
+def test_menu_yeni_secenekler(tmp_path: Path) -> None:
+    """Menü listeleme seçeneklerini gösterir; boş ID ve var olan dosya kontrol edilir."""
+    veri = kutuphaneyi_yukle(VARSAYILAN_VERI, date.fromisoformat(BUGUN))
+    hedef = tmp_path / "r.json"
+    hedef.write_text("{}", encoding="utf-8")
+    girdiler = iter(["3", "4", "5", "7", "2", "", "8", str(hedef), "h", "0"])
+    ciktilar: list[str] = []
+    menuyu_calistir(veri, date.fromisoformat(BUGUN), lambda _: next(girdiler), ciktilar.append)
+    metin = "\n".join(ciktilar)
+    for parca in ("Toplam üye", "Toplam kitap", "Toplam ödünç", "Atlanan bozuk satır",
+                  "boş olamaz", "İptal edildi"):
+        assert parca in metin
+    assert hedef.read_text(encoding="utf-8") == "{}"
