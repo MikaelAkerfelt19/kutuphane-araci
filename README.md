@@ -17,7 +17,12 @@ Python 3.10+ gerekir (`str | None` tip sözdizimi için).
 ```bash
 python -m kutuphane --gecikenler            # gecikmiş ödünçler tablosu
 python -m kutuphane --ceza U01              # bir üyenin ceza dökümü
-python -m kutuphane --json rapor.json       # JSON rapor
+python -m kutuphane --uyeler                # tüm üyeler (ödünç sayısı, ceza)
+python -m kutuphane --kitaplar              # tüm kitaplar ve kimde oldukları
+python -m kutuphane --oduncler              # tüm ödünç kayıtları
+python -m kutuphane --ozet                  # kayıt sayıları + atlanan satırlar ve nedenleri
+python -m kutuphane --json rapor.json       # raporlar/rapor.json dosyasına yazar
+python -m kutuphane --json rapor.json --uzerine-yaz   # var olan dosyanın üzerine yaz
 python -m kutuphane --en-cok-geciken        # serbest ek özellik
 python -m kutuphane                         # menülü mod
 python -m pytest -q                         # testler
@@ -27,6 +32,10 @@ Ortak seçenekler:
 
 - `--bugun 2026-12-04`: hesaplamayı belirli bir güne göre yapar (varsayılan: bugün).
 - `--veri KLASOR`: CSV klasörü (varsayılan: `data/`).
+
+JSON raporları proje içindeki `raporlar/` klasörüne kaydedilir (klasör yoksa oluşturulur).
+Uzantı verilmezse `.json` eklenir; başka bir yere kaydetmek için tam yol verin
+(ör. `--json C:\Users\...\rapor.json`). Klasör git'e eklenmez.
 
 ## Kural
 
